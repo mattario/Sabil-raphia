@@ -85,6 +85,7 @@ type Product = {id:string;name:string;category:string;price:number;image?:string
 type StoreCategory = {id:string;slug:string;name:any}
 
 const INSTAGRAM='https://www.instagram.com/sabilraphia/'
+const CURRENT_YEAR = new Date().getFullYear()
 
 export default function App(){
 const [lang,setLang]=useState<Lang>('fr')
@@ -164,7 +165,7 @@ useEffect(()=>{
 const visible=useMemo(()=>products.filter(p=>
 (category==='all'||p.category===category)&&
 p.name.toLowerCase().includes(search.toLowerCase())
-),[category,search])
+),[products,category,search])
 
 const count=cart.reduce((s,i)=>s+i.quantity,0)
 const total=cart.reduce((s,i)=>s+(products.find(p=>p.id===i.id)?.price||0)*i.quantity,0)
@@ -305,7 +306,7 @@ return <div className={rtl?'app rtl':'app'} dir={rtl?'rtl':'ltr'}>
 
 <footer id="contact"><div className="footer-main"><div className="brand-name">SABIL <b>RAPHIA</b><small>ARTISANAT MAROCAIN</small><p>{t.footer}</p></div><div><h3>{t.newsletter}</h3><div className="footer-links"><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Camera/> Instagram</a>{/^\d{9,15}$/.test(whatsapp.replace(/\D/g,'')) &&
 <a href={`https://wa.me/${whatsapp.replace(/\D/g,'')}`}
-target="_blank" rel="noreferrer"><MessageCircle/> WhatsApp</a>}</div></div></div><div className="footer-bottom">© {new Date().getFullYear()} SABIL RAPHIA · MARRAKECH · MAROC</div></footer>
+target="_blank" rel="noreferrer"><MessageCircle/> WhatsApp</a>}</div></div></div><div className="footer-bottom">© {CURRENT_YEAR} SABIL RAPHIA · MARRAKECH · MAROC</div></footer>
 
 {cartOpen&&<div className="drawer-overlay" onClick={()=>setCartOpen(false)}><aside className="cart-drawer" onClick={e=>e.stopPropagation()}>
 <div className="drawer-heading"><h2>{t.cart} ({count})</h2><button className="icon-button" onClick={()=>setCartOpen(false)}><X/></button></div>
