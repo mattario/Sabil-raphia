@@ -52,3 +52,13 @@ part2-diagnostic.txt
 *.before-*
 *.checkout-backup
 *.whatsapp-backup
+
+# Local-only reports and backups
+backups/
+gpt-help-*.txt
+part2-diagnostic.txt
+*.backup*
+*.before-*
+*.checkout-backup*
+*.whatsapp-backup*
+src/assets/hero.png
