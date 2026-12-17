@@ -142,11 +142,15 @@ useEffect(()=>{
       setProducts(mapped)
       const setting=(settingsResult.data||[]).find((item:any)=>
         ['contact','whatsapp_number','whatsapp'].includes(item.key))
+      const logoSetting=(settingsResult.data||[]).find((item:any)=>item.key==='logo_url')
       if(setting){
         const value=setting.value
         setWhatsapp(typeof value==='string'?value:
           value?.whatsapp||value?.number||value?.phone||value?.value||'')
-        if(value && typeof value==='object') setLogoUrl(value.logo_url||'')
+      }
+      if(logoSetting){
+        const value=logoSetting.value
+        setLogoUrl(typeof value==='string'?value:value?.url||'')
       }
     }catch(error){
       console.error('Sabil Raphia database:',error)

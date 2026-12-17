@@ -21,23 +21,23 @@ export default function StoreSettings() {
         return
       }
 
-      const { data, error } = await supabase
-        .from('site_settings')
-        .select('value')
-        .eq('key', 'contact')
-        .maybeSingle()
+      const [{ data, error }, { data: logoData, error: logoError }] = await Promise.all([
+        supabase.from('site_settings').select('value').eq('key', 'contact').maybeSingle(),
+        supabase.from('site_settings').select('value').eq('key', 'logo_url').maybeSingle()
+      ])
 
       if (!active) return
 
-      if (error) {
-        setError(error.message)
+      if (error || logoError) {
+        setError(error?.message || logoError?.message || 'Could not load store settings.')
       } else {
         const value = data?.value
         const number = typeof value === 'object' && value
           ? value.whatsapp || value.number || value.phone || ''
           : ''
+        const savedLogo = logoData?.value
         setPhone(number ? `+${String(number).replace(/\D/g, '')}` : '')
-        setLogoUrl(typeof value === 'object' && value ? value.logo_url || '' : '')
+        setLogoUrl(typeof savedLogo === 'string' ? savedLogo : savedLogo?.url || '')
       }
 
       setLoading(false)
@@ -116,11 +116,8 @@ export default function StoreSettings() {
       })
       if (upload.error) throw upload.error
       const url = supabase.storage.from('product-images').getPublicUrl(path).data.publicUrl
-      const {data,error:readError} = await supabase.from('site_settings').select('value').eq('key','contact').maybeSingle()
-      if (readError) throw readError
-      const current = data?.value && typeof data.value === 'object' && !Array.isArray(data.value) ? data.value : {}
       const {error:saveError} = await supabase.from('site_settings').upsert({
-        key:'contact',value:{...current,logo_url:url}
+        key:'logo_url',value:url
       },{onConflict:'key'})
       if (saveError) throw saveError
       setLogoUrl(url)
