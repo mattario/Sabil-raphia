@@ -301,7 +301,7 @@ return <div className={rtl?'app rtl':'app'} dir={rtl?'rtl':'ltr'}>
 
 
 <section className="story-section" id="story">
-<div className="story-art"><div className="story-pattern"/><div className="story-circle"><span>س</span><small>SABIL RAPHIA</small></div><span className="story-caption">TRADITION · PASSION · ARTISANAT</span></div>
+<div className="story-art"><div className="story-pattern"/><div className="story-circle">{logoUrl ? <img src={logoUrl} alt="Sabil Raphia logo" /> : <span>س</span>}<small>SABIL RAPHIA</small></div><span className="story-caption">TRADITION · PASSION · ARTISANAT</span></div>
 <div className="story-content"><span className="eyebrow">{t.about}</span><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p><div className="story-signature">صنع بحب في المغرب</div></div>
 </section>
 
