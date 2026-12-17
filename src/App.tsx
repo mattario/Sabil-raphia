@@ -94,6 +94,7 @@ const [cart,setCart]=useState<{id:string;quantity:number}[]>([])
 const [products,setProducts]=useState<Product[]>([]);
 const [categories,setCategories]=useState<StoreCategory[]>([]);
 const [whatsapp,setWhatsapp]=useState('')
+const [logoUrl,setLogoUrl]=useState('')
 const [customerName,setCustomerName]=useState('')
 const [customerPhone,setCustomerPhone]=useState('')
 const [customerEmail,setCustomerEmail]=useState('')
@@ -145,6 +146,7 @@ useEffect(()=>{
         const value=setting.value
         setWhatsapp(typeof value==='string'?value:
           value?.whatsapp||value?.number||value?.phone||value?.value||'')
+        if(value && typeof value==='object') setLogoUrl(value.logo_url||'')
       }
     }catch(error){
       console.error('Sabil Raphia database:',error)
@@ -250,7 +252,7 @@ return <div className={rtl?'app rtl':'app'} dir={rtl?'rtl':'ltr'}>
 <div className="announcement">{t.made} ✦ ARTISANAT MAROCAIN</div>
 <header className="header">
 <button className="icon-button mobile-menu" onClick={()=>setMobile(!mobile)}>{mobile?<X/>:<Menu/>}</button>
-<a href="#home" className="brand"><span className="brand-mark">س</span><span className="brand-name">SABIL <b>RAPHIA</b><small>ARTISANAT MAROCAIN</small></span></a>
+<a href="#home" className="brand">{logoUrl?<img src={logoUrl} alt="Sabil Raphia" style={{width:52,height:52,objectFit:"contain"}}/>:<span className="brand-mark">س</span>}<span className="brand-name">SABIL <b>RAPHIA</b><small>ARTISANAT MAROCAIN</small></span></a>
 <nav className={mobile?'nav nav-open':'nav'}>
 <a href="#home">{t.home}</a><a href="#shop">{t.shop}</a><a href="#story">{t.story}</a><a href="#contact">{t.contact}</a>
 </nav>
@@ -304,7 +306,7 @@ return <div className={rtl?'app rtl':'app'} dir={rtl?'rtl':'ltr'}>
 </section>
 </main>
 
-<footer id="contact"><div className="footer-main"><div className="brand-name">SABIL <b>RAPHIA</b><small>ARTISANAT MAROCAIN</small><p>{t.footer}</p></div><div><h3>{t.newsletter}</h3><div className="footer-links"><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Camera/> Instagram</a>{/^\d{9,15}$/.test(whatsapp.replace(/\D/g,'')) &&
+<footer id="contact"><div className="footer-main"><div className="brand-name">{logoUrl&&<img src={logoUrl} alt="Sabil Raphia" style={{width:64,height:64,objectFit:"contain",display:"block",marginBottom:12}}/>}SABIL <b>RAPHIA</b><small>ARTISANAT MAROCAIN</small><p>{t.footer}</p></div><div><h3>{t.newsletter}</h3><div className="footer-links"><a href={INSTAGRAM} target="_blank" rel="noreferrer"><Camera/> Instagram</a>{/^\d{9,15}$/.test(whatsapp.replace(/\D/g,'')) &&
 <a href={`https://wa.me/${whatsapp.replace(/\D/g,'')}`}
 target="_blank" rel="noreferrer"><MessageCircle/> WhatsApp</a>}</div></div></div><div className="footer-bottom">© {CURRENT_YEAR} SABIL RAPHIA · MARRAKECH · MAROC</div></footer>
 
