@@ -1,11 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import { supabase } from './lib/supabase'
 import './admin.css'
 import OrdersManager from './OrdersManager'
 import CategoriesManager from './CategoriesManager'
 import ProductsManager from './ProductsManager'
 import StoreSettings from './StoreSettings'
-import AnalyticsManager from './AnalyticsManager'
+const AnalyticsManager = lazy(() => import('./AnalyticsManager'))
 
 export default function Admin() {
   const [user, setUser] = useState<any>(null)
@@ -146,7 +146,7 @@ export default function Admin() {
             <h2>Management workspace</h2>
             <p>Manage your catalogue, orders, analytics and store information from here.</p>
           </section>
-        </> : section === 'Products' ? <ProductsManager /> : section === 'Analytics' ? <AnalyticsManager /> : section === 'Store settings' ? <StoreSettings /> : <section className="admin-panel">
+        </> : section === 'Products' ? <ProductsManager /> : section === 'Analytics' ? <Suspense fallback={<p>Loading analytics…</p>}><AnalyticsManager /></Suspense> : section === 'Store settings' ? <StoreSettings /> : <section className="admin-panel">
           <h2>{section}</h2>
           <p>This management module will be connected to the live database in the next stage.</p>
         </section>}
